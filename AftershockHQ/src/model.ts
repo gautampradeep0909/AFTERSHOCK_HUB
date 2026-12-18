@@ -1,0 +1,12 @@
+export const statuses = ["To do","In progress","In review","Done"] as const;
+export const priorities = ["Urgent","High","Medium","Low"] as const;
+export const groups = ["Design","Build","Code","Team"] as const;
+export type Member = {id:string;name:string;group:string;color:string;role:string;inviteVersion?:number};
+export type Comment = {id:string;author:string;body:string;at:string};
+export type Check = {id:string;text:string;done:boolean};
+export type Task = {id:string;number:number;title:string;description:string;status:typeof statuses[number];priority:typeof priorities[number];group:typeof groups[number];assignee:string;due:string;created:string;updated:string;blocker:string;sample:boolean;comments:Comment[];checks:Check[]};
+export type Doc = {id:string;title:string;category:string;body:string;url:string;author:string;at:string;sample:boolean};
+export type Activity = {id:string;author:string;message:string;at:string};
+export type Event = {id:string;title:string;date:string;notes:string;author:string;sample:boolean};
+export type State = {members:Member[];tasks:Task[];docs:Doc[];events:Event[];activity:Activity[];nextNumber:number;project:string;assistantEnabled?:boolean;assistantAccess?:{hash:string;createdAt:string};agentRequests?:{id:string;result:unknown}[]};
+export const docCategories=["Engineering notebook","CAD & design","Build & assembly","Code & testing","Meeting notes","Resources"];
